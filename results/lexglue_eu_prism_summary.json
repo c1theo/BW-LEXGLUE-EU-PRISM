@@ -1,0 +1,1259 @@
+{
+  "benchmark": "BW-LEXGLUE-EU-PRISM",
+  "protocol": "ACL 2022 LexGLUE European Legal & Regulatory Multi-Label Sweep (ECtHR-A, ECtHR-B, EUR-LEX)",
+  "total_locked_test_docs": 7000,
+  "suites": {
+    "ecthr_a": {
+      "display_name": "ECtHR Task A (ECHR Violations, 10+1)",
+      "n_val": 1000,
+      "n_test": 1000,
+      "num_labels": 10,
+      "append_none_class": true,
+      "stage_a": {
+        "temperatures": {
+          "TFIDF-Linear": 1.0,
+          "Legal-BERT": 1.03943,
+          "RoBERTa-base": 1.10794,
+          "BGE-base": 1.06742
+        },
+        "simplex_weights": {
+          "TFIDF-Linear": 0.39358,
+          "Legal-BERT": 0.40372,
+          "RoBERTa-base": 0.19492,
+          "BGE-base": 0.00777
+        },
+        "t_ens": 1.0
+      },
+      "stage_b_label_graph": {
+        "best_reg": 5.0,
+        "best_alpha": 0.85,
+        "t_post": 1.0,
+        "stage1_val_bce": 0.124735,
+        "stage2_oof_bce": 0.119632,
+        "W_frobenius": 1.66201,
+        "top_edges": [
+          {
+            "src": 9,
+            "dst": 3,
+            "weight": -0.63534
+          },
+          {
+            "src": 3,
+            "dst": 2,
+            "weight": 0.6221
+          },
+          {
+            "src": 7,
+            "dst": 3,
+            "weight": 0.52838
+          },
+          {
+            "src": 7,
+            "dst": 2,
+            "weight": 0.45266
+          },
+          {
+            "src": 0,
+            "dst": 2,
+            "weight": -0.43316
+          },
+          {
+            "src": 3,
+            "dst": 4,
+            "weight": 0.427
+          },
+          {
+            "src": 4,
+            "dst": 2,
+            "weight": -0.36677
+          },
+          {
+            "src": 1,
+            "dst": 2,
+            "weight": 0.33554
+          }
+        ]
+      },
+      "stage_c_thresholds": {
+        "prism_global_thr": 0.32,
+        "prism_thr_min": 0.1942,
+        "prism_thr_max": 0.5544,
+        "nolg_global_thr": 0.26
+      },
+      "metrics": {
+        "BW-LEXGLUE-EU-PRISM": {
+          "micro_f1": 0.7165644171779141,
+          "macro_f1": 0.626339756840092,
+          "raw_micro_f1": 0.7634854771784232,
+          "raw_macro_f1": 0.654191123828449,
+          "ece": 0.009166743249990198,
+          "brier": 0.037259042002254134,
+          "nll": 0.12609363886632677,
+          "sample_f1": 0.7074238095238095,
+          "exact_match": 0.607,
+          "f1_at_80": 0.7360416666666666,
+          "aurc": 0.16403851720843868
+        },
+        "Ablation-NoLabelGraph": {
+          "micro_f1": 0.7275653923541248,
+          "macro_f1": 0.6064067463477997,
+          "raw_micro_f1": 0.7723469837076178,
+          "raw_macro_f1": 0.6418137761227666,
+          "ece": 0.014172251691628578,
+          "brier": 0.038866075807089985,
+          "nll": 0.13268306161168072,
+          "sample_f1": 0.7163238095238095,
+          "exact_match": 0.597,
+          "f1_at_80": 0.7361249999999999,
+          "aurc": 0.16948877610493884
+        },
+        "Ablation-Fixed050": {
+          "micro_f1": 0.6915027208036836,
+          "macro_f1": 0.5780526069182265,
+          "raw_micro_f1": 0.7464720194647202,
+          "raw_macro_f1": 0.6005285262926838,
+          "ece": 0.009166743249990198,
+          "brier": 0.037259042002254134,
+          "nll": 0.12609363886632677,
+          "sample_f1": 0.6819238095238095,
+          "exact_match": 0.593,
+          "f1_at_80": 0.7352500000000001,
+          "aurc": 0.16605026955459404
+        },
+        "Ablation-RawProbAvg": {
+          "micro_f1": 0.6750948166877371,
+          "macro_f1": 0.5577093634463278,
+          "raw_micro_f1": 0.7294803302574066,
+          "raw_macro_f1": 0.5816331660329987,
+          "ece": 0.012498182214639823,
+          "brier": 0.03956258164083424,
+          "nll": 0.13468675711670566,
+          "sample_f1": 0.6689333333333333,
+          "exact_match": 0.575,
+          "f1_at_80": 0.7361666666666667,
+          "aurc": 0.16727204735096501
+        },
+        "Legal-BERT": {
+          "micro_f1": 0.6898866974402015,
+          "macro_f1": 0.5731022283775938,
+          "raw_micro_f1": 0.7384615384615385,
+          "raw_macro_f1": 0.5947688868589175,
+          "ece": 0.012181680001151196,
+          "brier": 0.04069083272758389,
+          "nll": 0.14016830061020732,
+          "sample_f1": 0.6862333333333334,
+          "exact_match": 0.593,
+          "f1_at_80": 0.73775,
+          "aurc": 0.17334839843637537
+        },
+        "RoBERTa-base": {
+          "micro_f1": 0.6758793969849246,
+          "macro_f1": 0.568318502675217,
+          "raw_micro_f1": 0.7193149381541389,
+          "raw_macro_f1": 0.589486017278403,
+          "ece": 0.016330920632678617,
+          "brier": 0.04364060163584371,
+          "nll": 0.1490365415201846,
+          "sample_f1": 0.6736333333333333,
+          "exact_match": 0.569,
+          "f1_at_80": 0.7319999999999999,
+          "aurc": 0.19039067578332966
+        },
+        "BGE-base": {
+          "micro_f1": 0.6565656565656566,
+          "macro_f1": 0.5606550580351658,
+          "raw_micro_f1": 0.7083536883243772,
+          "raw_macro_f1": 0.5832859133827553,
+          "ece": 0.014033810355213226,
+          "brier": 0.04458324602874608,
+          "nll": 0.15278826709476845,
+          "sample_f1": 0.6500666666666666,
+          "exact_match": 0.552,
+          "f1_at_80": 0.7078333333333333,
+          "aurc": 0.20867077542476464
+        },
+        "TFIDF-Linear": {
+          "micro_f1": 0.5874840357598978,
+          "macro_f1": 0.4309095488984143,
+          "raw_micro_f1": 0.6525054466230937,
+          "raw_macro_f1": 0.4385229209422518,
+          "ece": 0.018288408722555084,
+          "brier": 0.046020070962809176,
+          "nll": 0.1543353700964924,
+          "sample_f1": 0.5782,
+          "exact_match": 0.497,
+          "f1_at_80": 0.6312083333333333,
+          "aurc": 0.26023494869619046
+        }
+      },
+      "significance_vs_prism": {
+        "Ablation-NoLabelGraph": {
+          "wins": 55,
+          "losses": 66,
+          "ties": 879,
+          "p_mcnemar_sample_f1": 0.3633632605480971,
+          "mean_sample_f1_diff": -0.008899999999999998,
+          "p_boot_micro": 0.111,
+          "p_boot_macro": 0.383
+        },
+        "Ablation-Fixed050": {
+          "wins": 78,
+          "losses": 52,
+          "ties": 870,
+          "p_mcnemar_sample_f1": 0.027944840955287726,
+          "mean_sample_f1_diff": 0.0255,
+          "p_boot_micro": 0.002,
+          "p_boot_macro": 0.003
+        },
+        "Ablation-RawProbAvg": {
+          "wins": 111,
+          "losses": 60,
+          "ties": 829,
+          "p_mcnemar_sample_f1": 0.00011821832487370823,
+          "mean_sample_f1_diff": 0.03849047619047619,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "Legal-BERT": {
+          "wins": 89,
+          "losses": 56,
+          "ties": 855,
+          "p_mcnemar_sample_f1": 0.007656052792678185,
+          "mean_sample_f1_diff": 0.02119047619047619,
+          "p_boot_micro": 0.001,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "RoBERTa-base": {
+          "wins": 142,
+          "losses": 82,
+          "ties": 776,
+          "p_mcnemar_sample_f1": 7.371031569784971e-05,
+          "mean_sample_f1_diff": 0.03379047619047619,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.001
+        },
+        "BGE-base": {
+          "wins": 161,
+          "losses": 78,
+          "ties": 761,
+          "p_mcnemar_sample_f1": 8.48059914991163e-08,
+          "mean_sample_f1_diff": 0.057357142857142863,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.003
+        },
+        "TFIDF-Linear": {
+          "wins": 264,
+          "losses": 98,
+          "ties": 638,
+          "p_mcnemar_sample_f1": 1.0210243036299099e-18,
+          "mean_sample_f1_diff": 0.12922380952380955,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        }
+      },
+      "conformal_risk_control": {
+        "alpha_010": {
+          "prism": {
+            "alpha": 0.1,
+            "threshold": 0.186,
+            "cal_fnr": 0.09866666666666665,
+            "test_fnr": 0.09791666666666665,
+            "test_recall": 0.9020833333333333,
+            "test_pos_only_fnr": 0.11560409287682014,
+            "test_pos_only_recall": 0.8843959071231798,
+            "mean_set_size": 1.393,
+            "avg_true_labels": 1.09,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8607,
+            "risk_controlled": true
+          },
+          "legal_bert": {
+            "alpha": 0.1,
+            "threshold": 0.16,
+            "cal_fnr": 0.09875,
+            "test_fnr": 0.10966666666666666,
+            "test_recall": 0.8903333333333333,
+            "test_pos_only_fnr": 0.12947658402203854,
+            "test_pos_only_recall": 0.8705234159779615,
+            "mean_set_size": 1.456,
+            "avg_true_labels": 1.09,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8544,
+            "risk_controlled": true
+          },
+          "raw_prob_avg": {
+            "alpha": 0.1,
+            "threshold": 0.20600000000000002,
+            "cal_fnr": 0.09866666666666665,
+            "test_fnr": 0.10475,
+            "test_recall": 0.89525,
+            "test_pos_only_fnr": 0.12367178276269185,
+            "test_pos_only_recall": 0.8763282172373081,
+            "mean_set_size": 1.405,
+            "avg_true_labels": 1.09,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8594999999999999,
+            "risk_controlled": true
+          },
+          "set_size_reduction_vs_lb_pct": 4.326923076923073
+        },
+        "alpha_005": {
+          "prism": {
+            "alpha": 0.05,
+            "threshold": 0.076,
+            "cal_fnr": 0.048583333333333326,
+            "test_fnr": 0.04566666666666666,
+            "test_recall": 0.9543333333333334,
+            "test_pos_only_fnr": 0.05391578118850846,
+            "test_pos_only_recall": 0.9460842188114915,
+            "mean_set_size": 1.886,
+            "avg_true_labels": 1.09,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8114,
+            "risk_controlled": true
+          },
+          "legal_bert": {
+            "alpha": 0.05,
+            "threshold": 0.058560826873748875,
+            "cal_fnr": 0.04825,
+            "test_fnr": 0.052083333333333336,
+            "test_recall": 0.9479166666666666,
+            "test_pos_only_fnr": 0.06149153876426603,
+            "test_pos_only_recall": 0.938508461235734,
+            "mean_set_size": 2.097,
+            "avg_true_labels": 1.09,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.7903,
+            "risk_controlled": true
+          },
+          "raw_prob_avg": {
+            "alpha": 0.05,
+            "threshold": 0.088,
+            "cal_fnr": 0.04825,
+            "test_fnr": 0.04783333333333333,
+            "test_recall": 0.9521666666666667,
+            "test_pos_only_fnr": 0.05647382920110192,
+            "test_pos_only_recall": 0.9435261707988981,
+            "mean_set_size": 1.924,
+            "avg_true_labels": 1.09,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8076,
+            "risk_controlled": true
+          },
+          "set_size_reduction_vs_lb_pct": 10.061993323795903
+        }
+      },
+      "shuffled_label_null": {
+        "null_raw_micro_f1": 0.20140515267848969,
+        "null_raw_macro_f1": 0.03751363232731819,
+        "null_official_micro_f1": 0.19973249733448029,
+        "null_official_macro_f1": 0.05177534744143486
+      }
+    },
+    "ecthr_b": {
+      "display_name": "ECtHR Task B (ECHR Allegations, 10+1)",
+      "n_val": 1000,
+      "n_test": 1000,
+      "num_labels": 10,
+      "append_none_class": true,
+      "stage_a": {
+        "temperatures": {
+          "TFIDF-Linear": 1.0,
+          "Legal-BERT": 1.07735,
+          "RoBERTa-base": 1.14604,
+          "BGE-base": 1.05312
+        },
+        "simplex_weights": {
+          "TFIDF-Linear": 0.38068,
+          "Legal-BERT": 0.3574,
+          "RoBERTa-base": 0.04304,
+          "BGE-base": 0.21888
+        },
+        "t_ens": 1.0
+      },
+      "stage_b_label_graph": {
+        "best_reg": 5.0,
+        "best_alpha": 1.0,
+        "t_post": 1.0,
+        "stage1_val_bce": 0.146225,
+        "stage2_oof_bce": 0.138409,
+        "W_frobenius": 2.3095,
+        "top_edges": [
+          {
+            "src": 1,
+            "dst": 3,
+            "weight": 0.76422
+          },
+          {
+            "src": 2,
+            "dst": 4,
+            "weight": -0.62261
+          },
+          {
+            "src": 9,
+            "dst": 3,
+            "weight": -0.61403
+          },
+          {
+            "src": 0,
+            "dst": 2,
+            "weight": -0.59974
+          },
+          {
+            "src": 9,
+            "dst": 4,
+            "weight": 0.59369
+          },
+          {
+            "src": 3,
+            "dst": 7,
+            "weight": 0.55181
+          },
+          {
+            "src": 3,
+            "dst": 4,
+            "weight": 0.54243
+          },
+          {
+            "src": 7,
+            "dst": 3,
+            "weight": 0.5258
+          }
+        ]
+      },
+      "stage_c_thresholds": {
+        "prism_global_thr": 0.35,
+        "prism_thr_min": 0.2904,
+        "prism_thr_max": 0.4126,
+        "nolg_global_thr": 0.26
+      },
+      "metrics": {
+        "BW-LEXGLUE-EU-PRISM": {
+          "micro_f1": 0.7969560705638188,
+          "macro_f1": 0.7285757772812044,
+          "raw_micro_f1": 0.8016759776536313,
+          "raw_macro_f1": 0.7718037253796951,
+          "ece": 0.005851877761828182,
+          "brier": 0.041313623317535686,
+          "nll": 0.1479691041274288,
+          "sample_f1": 0.8118904761904762,
+          "exact_match": 0.576,
+          "f1_at_80": 0.8484166666666667,
+          "aurc": 0.09435081618133047
+        },
+        "Ablation-NoLabelGraph": {
+          "micro_f1": 0.7907458563535912,
+          "macro_f1": 0.716065295699924,
+          "raw_micro_f1": 0.7942916811695092,
+          "raw_macro_f1": 0.7528892165742642,
+          "ece": 0.013205411390454485,
+          "brier": 0.04359889950163418,
+          "nll": 0.15459444882406925,
+          "sample_f1": 0.8052714285714285,
+          "exact_match": 0.553,
+          "f1_at_80": 0.8458749999999999,
+          "aurc": 0.10683958055857196
+        },
+        "Ablation-Fixed050": {
+          "micro_f1": 0.7915742793791575,
+          "macro_f1": 0.7076678843971721,
+          "raw_micro_f1": 0.801354401805869,
+          "raw_macro_f1": 0.7534346728368894,
+          "ece": 0.005851877761828182,
+          "brier": 0.041313623317535686,
+          "nll": 0.1479691041274288,
+          "sample_f1": 0.8052452380952381,
+          "exact_match": 0.61,
+          "f1_at_80": 0.8560416666666666,
+          "aurc": 0.09418712267559239
+        },
+        "Ablation-RawProbAvg": {
+          "micro_f1": 0.7656888228741181,
+          "macro_f1": 0.666265822372834,
+          "raw_micro_f1": 0.7727101394647569,
+          "raw_macro_f1": 0.7028924046101175,
+          "ece": 0.006391484179654008,
+          "brier": 0.04521081830920458,
+          "nll": 0.15992886913234533,
+          "sample_f1": 0.7850999999999999,
+          "exact_match": 0.581,
+          "f1_at_80": 0.8432083333333332,
+          "aurc": 0.1134090439992174
+        },
+        "Legal-BERT": {
+          "micro_f1": 0.7590316573556797,
+          "macro_f1": 0.680233390471899,
+          "raw_micro_f1": 0.76579644343549,
+          "raw_macro_f1": 0.7149233961857556,
+          "ece": 0.013358232444816969,
+          "brier": 0.04743082941888689,
+          "nll": 0.16878669361163812,
+          "sample_f1": 0.7776333333333332,
+          "exact_match": 0.571,
+          "f1_at_80": 0.8261666666666666,
+          "aurc": 0.124141050263298
+        },
+        "RoBERTa-base": {
+          "micro_f1": 0.7501820830298617,
+          "macro_f1": 0.6515009140576677,
+          "raw_micro_f1": 0.7560795873249816,
+          "raw_macro_f1": 0.6916510054634345,
+          "ece": 0.017297015212233337,
+          "brier": 0.050575941700730265,
+          "nll": 0.17860704257889437,
+          "sample_f1": 0.7675,
+          "exact_match": 0.55,
+          "f1_at_80": 0.8200416666666667,
+          "aurc": 0.13626259588457265
+        },
+        "BGE-base": {
+          "micro_f1": 0.7449962935507783,
+          "macro_f1": 0.6565810179838237,
+          "raw_micro_f1": 0.7537764350453172,
+          "raw_macro_f1": 0.6942391197822061,
+          "ece": 0.011814929541168778,
+          "brier": 0.049554007318746554,
+          "nll": 0.17384726236186734,
+          "sample_f1": 0.7616666666666666,
+          "exact_match": 0.551,
+          "f1_at_80": 0.8222916666666665,
+          "aurc": 0.12563349752049302
+        },
+        "TFIDF-Linear": {
+          "micro_f1": 0.7011711371363808,
+          "macro_f1": 0.5524345506730046,
+          "raw_micro_f1": 0.7354116706634692,
+          "raw_macro_f1": 0.5966435229816843,
+          "ece": 0.018030162221494186,
+          "brier": 0.05051429982622171,
+          "nll": 0.1745423935893457,
+          "sample_f1": 0.7077809523809524,
+          "exact_match": 0.524,
+          "f1_at_80": 0.7604583333333333,
+          "aurc": 0.1471584985883454
+        }
+      },
+      "significance_vs_prism": {
+        "Ablation-NoLabelGraph": {
+          "wins": 75,
+          "losses": 53,
+          "ties": 872,
+          "p_mcnemar_sample_f1": 0.06300878260833416,
+          "mean_sample_f1_diff": 0.006619047619047621,
+          "p_boot_micro": 0.141,
+          "p_boot_macro": 0.333
+        },
+        "Ablation-Fixed050": {
+          "wins": 78,
+          "losses": 90,
+          "ties": 832,
+          "p_mcnemar_sample_f1": 0.39613334139637885,
+          "mean_sample_f1_diff": 0.0066452380952380955,
+          "p_boot_micro": 0.321,
+          "p_boot_macro": 0.062
+        },
+        "Ablation-RawProbAvg": {
+          "wins": 126,
+          "losses": 73,
+          "ties": 801,
+          "p_mcnemar_sample_f1": 0.00021046855530054402,
+          "mean_sample_f1_diff": 0.02679047619047619,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "Legal-BERT": {
+          "wins": 139,
+          "losses": 70,
+          "ties": 791,
+          "p_mcnemar_sample_f1": 2.0863118351583707e-06,
+          "mean_sample_f1_diff": 0.034257142857142854,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.003
+        },
+        "RoBERTa-base": {
+          "wins": 177,
+          "losses": 84,
+          "ties": 739,
+          "p_mcnemar_sample_f1": 8.687725356704439e-09,
+          "mean_sample_f1_diff": 0.044390476190476195,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "BGE-base": {
+          "wins": 182,
+          "losses": 82,
+          "ties": 736,
+          "p_mcnemar_sample_f1": 6.990133051937314e-10,
+          "mean_sample_f1_diff": 0.05022380952380952,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.001
+        },
+        "TFIDF-Linear": {
+          "wins": 243,
+          "losses": 85,
+          "ties": 672,
+          "p_mcnemar_sample_f1": 8.95037213116841e-19,
+          "mean_sample_f1_diff": 0.1041095238095238,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        }
+      },
+      "conformal_risk_control": {
+        "alpha_010": {
+          "prism": {
+            "alpha": 0.1,
+            "threshold": 0.224,
+            "cal_fnr": 0.09866666666666665,
+            "test_fnr": 0.11863333333333333,
+            "test_recall": 0.8813666666666666,
+            "test_pos_only_fnr": 0.12031778228532791,
+            "test_pos_only_recall": 0.8796822177146721,
+            "mean_set_size": 1.623,
+            "avg_true_labels": 1.435,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8377,
+            "risk_controlled": false
+          },
+          "legal_bert": {
+            "alpha": 0.1,
+            "threshold": 0.1584659077307233,
+            "cal_fnr": 0.09905,
+            "test_fnr": 0.12021666666666667,
+            "test_recall": 0.8797833333333334,
+            "test_pos_only_fnr": 0.1219235970250169,
+            "test_pos_only_recall": 0.8780764029749831,
+            "mean_set_size": 1.788,
+            "avg_true_labels": 1.435,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8211999999999999,
+            "risk_controlled": false
+          },
+          "raw_prob_avg": {
+            "alpha": 0.1,
+            "threshold": 0.19514276956155557,
+            "cal_fnr": 0.09866666666666667,
+            "test_fnr": 0.10188333333333333,
+            "test_recall": 0.8981166666666667,
+            "test_pos_only_fnr": 0.10332995267072345,
+            "test_pos_only_recall": 0.8966700473292766,
+            "mean_set_size": 1.809,
+            "avg_true_labels": 1.435,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.8190999999999999,
+            "risk_controlled": true
+          },
+          "set_size_reduction_vs_lb_pct": 9.228187919463089
+        },
+        "alpha_005": {
+          "prism": {
+            "alpha": 0.05,
+            "threshold": 0.088,
+            "cal_fnr": 0.04835,
+            "test_fnr": 0.06501666666666667,
+            "test_recall": 0.9349833333333333,
+            "test_pos_only_fnr": 0.06593982420554427,
+            "test_pos_only_recall": 0.9340601757944558,
+            "mean_set_size": 2.275,
+            "avg_true_labels": 1.435,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.7725,
+            "risk_controlled": false
+          },
+          "legal_bert": {
+            "alpha": 0.05,
+            "threshold": 0.06609030255522648,
+            "cal_fnr": 0.04901666666666667,
+            "test_fnr": 0.07738333333333333,
+            "test_recall": 0.9226166666666666,
+            "test_pos_only_fnr": 0.07848208248816767,
+            "test_pos_only_recall": 0.9215179175118323,
+            "mean_set_size": 2.505,
+            "avg_true_labels": 1.435,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.7495,
+            "risk_controlled": false
+          },
+          "raw_prob_avg": {
+            "alpha": 0.05,
+            "threshold": 0.08600000000000001,
+            "cal_fnr": 0.048633333333333334,
+            "test_fnr": 0.06368333333333333,
+            "test_recall": 0.9363166666666667,
+            "test_pos_only_fnr": 0.06458755916159567,
+            "test_pos_only_recall": 0.9354124408384044,
+            "mean_set_size": 2.424,
+            "avg_true_labels": 1.435,
+            "label_space_c": 10,
+            "frac_labels_eliminated": 0.7576,
+            "risk_controlled": true
+          },
+          "set_size_reduction_vs_lb_pct": 9.181636726546907
+        }
+      },
+      "shuffled_label_null": {
+        "null_raw_micro_f1": 0.31446540355682373,
+        "null_raw_macro_f1": 0.0558035708963871,
+        "null_official_micro_f1": 0.30706411600112915,
+        "null_official_macro_f1": 0.0535714291036129
+      }
+    },
+    "eurlex": {
+      "display_name": "EUR-LEX (EU Legislation EuroVoc, 100)",
+      "n_val": 5000,
+      "n_test": 5000,
+      "num_labels": 100,
+      "append_none_class": false,
+      "stage_a": {
+        "temperatures": {
+          "TFIDF-Linear": 1.02106,
+          "Legal-BERT": 1.0,
+          "RoBERTa-base": 1.02433,
+          "BGE-base": 1.0
+        },
+        "simplex_weights": {
+          "TFIDF-Linear": 0.54166,
+          "Legal-BERT": 0.00012,
+          "RoBERTa-base": 0.30956,
+          "BGE-base": 0.14866
+        },
+        "t_ens": 1.0
+      },
+      "stage_b_label_graph": {
+        "best_reg": 20.0,
+        "best_alpha": 1.0,
+        "t_post": 1.0,
+        "stage1_val_bce": 0.062076,
+        "stage2_oof_bce": 0.054584,
+        "W_frobenius": 7.52016,
+        "top_edges": [
+          {
+            "src": 10,
+            "dst": 61,
+            "weight": 0.97258
+          },
+          {
+            "src": 35,
+            "dst": 22,
+            "weight": 0.80737
+          },
+          {
+            "src": 61,
+            "dst": 2,
+            "weight": 0.7548
+          },
+          {
+            "src": 3,
+            "dst": 9,
+            "weight": -0.74528
+          },
+          {
+            "src": 65,
+            "dst": 2,
+            "weight": 0.73716
+          },
+          {
+            "src": 71,
+            "dst": 35,
+            "weight": 0.72738
+          },
+          {
+            "src": 38,
+            "dst": 20,
+            "weight": 0.68768
+          },
+          {
+            "src": 25,
+            "dst": 2,
+            "weight": 0.6396
+          }
+        ]
+      },
+      "stage_c_thresholds": {
+        "prism_global_thr": 0.26,
+        "prism_thr_min": 0.158,
+        "prism_thr_max": 0.4919,
+        "nolg_global_thr": 0.24
+      },
+      "metrics": {
+        "BW-LEXGLUE-EU-PRISM": {
+          "micro_f1": 0.7439283330974096,
+          "macro_f1": 0.5910112215417006,
+          "raw_micro_f1": 0.7439283330974096,
+          "raw_macro_f1": 0.5910112215417006,
+          "ece": 0.003758073104711382,
+          "brier": 0.018092864795518034,
+          "nll": 0.06670845488602656,
+          "sample_f1": 0.7342989717643897,
+          "exact_match": 0.1864,
+          "f1_at_80": 0.7593932214951371,
+          "aurc": 0.16554789278343268
+        },
+        "Ablation-NoLabelGraph": {
+          "micro_f1": 0.7188085815455113,
+          "macro_f1": 0.5504119294318766,
+          "raw_micro_f1": 0.7188085815455113,
+          "raw_macro_f1": 0.5504119294318766,
+          "ece": 0.006419481276721812,
+          "brier": 0.020789488786653484,
+          "nll": 0.07657997762583385,
+          "sample_f1": 0.7055993338326619,
+          "exact_match": 0.055,
+          "f1_at_80": 0.7256522498721608,
+          "aurc": 0.22182588494757638
+        },
+        "Ablation-Fixed050": {
+          "micro_f1": 0.7344617344617345,
+          "macro_f1": 0.5145383457984967,
+          "raw_micro_f1": 0.7344617344617345,
+          "raw_macro_f1": 0.5145383457984967,
+          "ece": 0.003758073104711382,
+          "brier": 0.018092864795518034,
+          "nll": 0.06670845488602656,
+          "sample_f1": 0.7186287718851496,
+          "exact_match": 0.1666,
+          "f1_at_80": 0.7519365251578488,
+          "aurc": 0.1727240112986742
+        },
+        "Ablation-RawProbAvg": {
+          "micro_f1": 0.6955701300195605,
+          "macro_f1": 0.45339296776414306,
+          "raw_micro_f1": 0.6955701300195605,
+          "raw_macro_f1": 0.45339296776414306,
+          "ece": 0.003567168909264665,
+          "brier": 0.021001880042624852,
+          "nll": 0.08068504450334864,
+          "sample_f1": 0.6785817997516759,
+          "exact_match": 0.0616,
+          "f1_at_80": 0.7166769405431171,
+          "aurc": 0.22636137194744083
+        },
+        "Legal-BERT": {
+          "micro_f1": 0.6730999506938086,
+          "macro_f1": 0.38564548661728587,
+          "raw_micro_f1": 0.6730999506938086,
+          "raw_macro_f1": 0.38564548661728587,
+          "ece": 0.0049489195626805935,
+          "brier": 0.02211003651306074,
+          "nll": 0.08589861059800064,
+          "sample_f1": 0.6539326473509289,
+          "exact_match": 0.0578,
+          "f1_at_80": 0.6882107328107909,
+          "aurc": 0.24709349236035988
+        },
+        "RoBERTa-base": {
+          "micro_f1": 0.6975435120347646,
+          "macro_f1": 0.4843713108334085,
+          "raw_micro_f1": 0.6975435120347646,
+          "raw_macro_f1": 0.4843713108334085,
+          "ece": 0.004633557491050712,
+          "brier": 0.021722421421593453,
+          "nll": 0.08293310470032102,
+          "sample_f1": 0.6833521860767371,
+          "exact_match": 0.0566,
+          "f1_at_80": 0.717071326508459,
+          "aurc": 0.22380761862342047
+        },
+        "BGE-base": {
+          "micro_f1": 0.6927069230074917,
+          "macro_f1": 0.466241294739799,
+          "raw_micro_f1": 0.6927069230074917,
+          "raw_macro_f1": 0.466241294739799,
+          "ece": 0.002430437219088281,
+          "brier": 0.02184876113671434,
+          "nll": 0.08461261149160078,
+          "sample_f1": 0.677297660944147,
+          "exact_match": 0.0546,
+          "f1_at_80": 0.7138257703167146,
+          "aurc": 0.22828227998739653
+        },
+        "TFIDF-Linear": {
+          "micro_f1": 0.6316416133353178,
+          "macro_f1": 0.4084145143892413,
+          "raw_micro_f1": 0.6316416133353178,
+          "raw_macro_f1": 0.4084145143892413,
+          "ece": 0.009498831923660928,
+          "brier": 0.022936076799033516,
+          "nll": 0.08305408509398374,
+          "sample_f1": 0.59733661404471,
+          "exact_match": 0.0474,
+          "f1_at_80": 0.6276400978987473,
+          "aurc": 0.29769375488749766
+        }
+      },
+      "significance_vs_prism": {
+        "Ablation-NoLabelGraph": {
+          "wins": 1753,
+          "losses": 854,
+          "ties": 2393,
+          "p_mcnemar_sample_f1": 1.2336808590705571e-70,
+          "mean_sample_f1_diff": 0.028699637931727716,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "Ablation-Fixed050": {
+          "wins": 1687,
+          "losses": 1473,
+          "ties": 1840,
+          "p_mcnemar_sample_f1": 0.00015038256227864225,
+          "mean_sample_f1_diff": 0.015670199879240128,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "Ablation-RawProbAvg": {
+          "wins": 2571,
+          "losses": 1179,
+          "ties": 1250,
+          "p_mcnemar_sample_f1": 6.047900988587474e-117,
+          "mean_sample_f1_diff": 0.05571717201271381,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "Legal-BERT": {
+          "wins": 2923,
+          "losses": 1095,
+          "ties": 982,
+          "p_mcnemar_sample_f1": 1.7871216939415175e-189,
+          "mean_sample_f1_diff": 0.08036632441346064,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "RoBERTa-base": {
+          "wins": 2491,
+          "losses": 1135,
+          "ties": 1374,
+          "p_mcnemar_sample_f1": 7.632959368969769e-115,
+          "mean_sample_f1_diff": 0.05094678568765256,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "BGE-base": {
+          "wins": 2606,
+          "losses": 1177,
+          "ties": 1217,
+          "p_mcnemar_sample_f1": 3.4125925518168895e-122,
+          "mean_sample_f1_diff": 0.057001310820242714,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        },
+        "TFIDF-Linear": {
+          "wins": 3230,
+          "losses": 915,
+          "ties": 855,
+          "p_mcnemar_sample_f1": 1.1621680119331687e-299,
+          "mean_sample_f1_diff": 0.1369623577196797,
+          "p_boot_micro": 0.0004997501249375312,
+          "p_boot_macro": 0.0004997501249375312
+        }
+      },
+      "conformal_risk_control": {
+        "alpha_010": {
+          "prism": {
+            "alpha": 0.1,
+            "threshold": 0.10200000000000001,
+            "cal_fnr": 0.09913193362193362,
+            "test_fnr": 0.14212067821067823,
+            "test_recall": 0.8578793217893218,
+            "test_pos_only_fnr": 0.14212067821067823,
+            "test_pos_only_recall": 0.8578793217893218,
+            "mean_set_size": 7.5238,
+            "avg_true_labels": 5.08,
+            "label_space_c": 100,
+            "frac_labels_eliminated": 0.924762,
+            "risk_controlled": false
+          },
+          "legal_bert": {
+            "alpha": 0.1,
+            "threshold": 0.048,
+            "cal_fnr": 0.0988643722943723,
+            "test_fnr": 0.12177992063492063,
+            "test_recall": 0.8782200793650794,
+            "test_pos_only_fnr": 0.12177992063492063,
+            "test_pos_only_recall": 0.8782200793650794,
+            "mean_set_size": 13.61,
+            "avg_true_labels": 5.08,
+            "label_space_c": 100,
+            "frac_labels_eliminated": 0.8639,
+            "risk_controlled": false
+          },
+          "raw_prob_avg": {
+            "alpha": 0.1,
+            "threshold": 0.05616898134869889,
+            "cal_fnr": 0.09972354978354978,
+            "test_fnr": 0.12656783549783548,
+            "test_recall": 0.8734321645021645,
+            "test_pos_only_fnr": 0.12656783549783548,
+            "test_pos_only_recall": 0.8734321645021645,
+            "mean_set_size": 11.578,
+            "avg_true_labels": 5.08,
+            "label_space_c": 100,
+            "frac_labels_eliminated": 0.88422,
+            "risk_controlled": false
+          },
+          "set_size_reduction_vs_lb_pct": 44.71858927259368
+        },
+        "alpha_005": {
+          "prism": {
+            "alpha": 0.05,
+            "threshold": 0.036000000000000004,
+            "cal_fnr": 0.04973381673881673,
+            "test_fnr": 0.06620790043290042,
+            "test_recall": 0.9337920995670996,
+            "test_pos_only_fnr": 0.06620790043290042,
+            "test_pos_only_recall": 0.9337920995670996,
+            "mean_set_size": 12.2386,
+            "avg_true_labels": 5.08,
+            "label_space_c": 100,
+            "frac_labels_eliminated": 0.877614,
+            "risk_controlled": false
+          },
+          "legal_bert": {
+            "alpha": 0.05,
+            "threshold": 0.02084846524537767,
+            "cal_fnr": 0.04874142857142857,
+            "test_fnr": 0.06005691197691198,
+            "test_recall": 0.939943088023088,
+            "test_pos_only_fnr": 0.06005691197691198,
+            "test_pos_only_recall": 0.939943088023088,
+            "mean_set_size": 25.7124,
+            "avg_true_labels": 5.08,
+            "label_space_c": 100,
+            "frac_labels_eliminated": 0.7428760000000001,
+            "risk_controlled": true
+          },
+          "raw_prob_avg": {
+            "alpha": 0.05,
+            "threshold": 0.02187274840366743,
+            "cal_fnr": 0.049556161616161616,
+            "test_fnr": 0.06286786435786436,
+            "test_recall": 0.9371321356421356,
+            "test_pos_only_fnr": 0.06286786435786436,
+            "test_pos_only_recall": 0.9371321356421356,
+            "mean_set_size": 21.5032,
+            "avg_true_labels": 5.08,
+            "label_space_c": 100,
+            "frac_labels_eliminated": 0.784968,
+            "risk_controlled": true
+          },
+          "set_size_reduction_vs_lb_pct": 52.40195392106532
+        }
+      },
+      "shuffled_label_null": {
+        "null_raw_micro_f1": 0.0025125627871602774,
+        "null_raw_macro_f1": 0.00038984804996289313,
+        "null_official_micro_f1": 0.0025125627871602774,
+        "null_official_macro_f1": 0.00038984804996289313
+      }
+    }
+  },
+  "macro_leaderboard": {
+    "BW-LEXGLUE-EU-PRISM": {
+      "micro_f1": 0.7524829402797142,
+      "macro_f1": 0.6486422518876657,
+      "ece": 0.006258898038843254,
+      "brier": 0.03222184337176928,
+      "nll": 0.1135903992932607,
+      "f1_at_80": 0.7812838516094901,
+      "aurc": 0.14131240872440062,
+      "sample_f1": 0.7512044191595585
+    },
+    "Ablation-NoLabelGraph": {
+      "micro_f1": 0.7457066100844091,
+      "macro_f1": 0.6242946571598668,
+      "ece": 0.011265714786268291,
+      "brier": 0.03441815469845922,
+      "nll": 0.12128582935386129,
+      "f1_at_80": 0.7692174166240536,
+      "aurc": 0.1660514138703624,
+      "sample_f1": 0.7423981906426333
+    },
+    "Ablation-Fixed050": {
+      "micro_f1": 0.7391795782148586,
+      "macro_f1": 0.6000862790379651,
+      "ece": 0.006258898038843254,
+      "brier": 0.03222184337176928,
+      "nll": 0.1135903992932607,
+      "f1_at_80": 0.7810760639415052,
+      "aurc": 0.14432046784295355,
+      "sample_f1": 0.7352659398347324
+    },
+    "Ablation-RawProbAvg": {
+      "micro_f1": 0.7121179231938052,
+      "macro_f1": 0.5591227178611017,
+      "ece": 0.007485611767852833,
+      "brier": 0.03525842666422122,
+      "nll": 0.12510022358413322,
+      "f1_at_80": 0.7653506468477057,
+      "aurc": 0.16901415443254109,
+      "sample_f1": 0.7108717110283364
+    },
+    "Legal-BERT": {
+      "micro_f1": 0.70733943516323,
+      "macro_f1": 0.5463270351555929,
+      "ece": 0.010162944002882918,
+      "brier": 0.036743899553177174,
+      "nll": 0.13161786827328203,
+      "f1_at_80": 0.7507091331591526,
+      "aurc": 0.1815276470200111,
+      "sample_f1": 0.7059331046725319
+    },
+    "RoBERTa-base": {
+      "micro_f1": 0.7078683306831838,
+      "macro_f1": 0.5680635758554311,
+      "ece": 0.012753831111987557,
+      "brier": 0.038646321586055805,
+      "nll": 0.13685889626646666,
+      "f1_at_80": 0.7563709977250418,
+      "aurc": 0.18348696343044094,
+      "sample_f1": 0.7081618398033568
+    },
+    "BGE-base": {
+      "micro_f1": 0.6980896243746422,
+      "macro_f1": 0.5611591235862629,
+      "ece": 0.00942639237182343,
+      "brier": 0.038662004828068995,
+      "nll": 0.13708271364941219,
+      "f1_at_80": 0.7479835901055715,
+      "aurc": 0.18752885097755137,
+      "sample_f1": 0.69634366475916
+    },
+    "TFIDF-Linear": {
+      "micro_f1": 0.6400989287438654,
+      "macro_f1": 0.46391953798688673,
+      "ece": 0.015272467622570068,
+      "brier": 0.039823482529354796,
+      "nll": 0.1373106162599406,
+      "f1_at_80": 0.673102254855138,
+      "aurc": 0.23502906739067786,
+      "sample_f1": 0.6277725221418874
+    }
+  },
+  "published_acl2022": {
+    "Published ACL 2022 Legal-BERT": {
+      "per_suite": {
+        "ecthr_a": {
+          "micro_f1": 0.7,
+          "macro_f1": 0.64
+        },
+        "ecthr_b": {
+          "micro_f1": 0.804,
+          "macro_f1": 0.747
+        },
+        "eurlex": {
+          "micro_f1": 0.721,
+          "macro_f1": 0.574
+        }
+      },
+      "mean_micro_f1": 0.7416666666666667,
+      "mean_macro_f1": 0.6536666666666666
+    },
+    "Published ACL 2022 BERT": {
+      "per_suite": {
+        "ecthr_a": {
+          "micro_f1": 0.712,
+          "macro_f1": 0.636
+        },
+        "ecthr_b": {
+          "micro_f1": 0.797,
+          "macro_f1": 0.734
+        },
+        "eurlex": {
+          "micro_f1": 0.714,
+          "macro_f1": 0.572
+        }
+      },
+      "mean_micro_f1": 0.741,
+      "mean_macro_f1": 0.6473333333333334
+    },
+    "Published ACL 2022 Longformer": {
+      "per_suite": {
+        "ecthr_a": {
+          "micro_f1": 0.699,
+          "macro_f1": 0.647
+        },
+        "ecthr_b": {
+          "micro_f1": 0.794,
+          "macro_f1": 0.717
+        },
+        "eurlex": {
+          "micro_f1": 0.716,
+          "macro_f1": 0.577
+        }
+      },
+      "mean_micro_f1": 0.7363333333333332,
+      "mean_macro_f1": 0.6469999999999999
+    },
+    "Published ACL 2022 DeBERTa": {
+      "per_suite": {
+        "ecthr_a": {
+          "micro_f1": 0.7,
+          "macro_f1": 0.608
+        },
+        "ecthr_b": {
+          "micro_f1": 0.788,
+          "macro_f1": 0.71
+        },
+        "eurlex": {
+          "micro_f1": 0.721,
+          "macro_f1": 0.574
+        }
+      },
+      "mean_micro_f1": 0.7363333333333334,
+      "mean_macro_f1": 0.6306666666666666
+    },
+    "Published ACL 2022 CaseLaw-BERT": {
+      "per_suite": {
+        "ecthr_a": {
+          "micro_f1": 0.698,
+          "macro_f1": 0.629
+        },
+        "ecthr_b": {
+          "micro_f1": 0.788,
+          "macro_f1": 0.703
+        },
+        "eurlex": {
+          "micro_f1": 0.707,
+          "macro_f1": 0.566
+        }
+      },
+      "mean_micro_f1": 0.731,
+      "mean_macro_f1": 0.6326666666666666
+    },
+    "Published ACL 2022 RoBERTa": {
+      "per_suite": {
+        "ecthr_a": {
+          "micro_f1": 0.692,
+          "macro_f1": 0.59
+        },
+        "ecthr_b": {
+          "micro_f1": 0.773,
+          "macro_f1": 0.689
+        },
+        "eurlex": {
+          "micro_f1": 0.719,
+          "macro_f1": 0.579
+        }
+      },
+      "mean_micro_f1": 0.7279999999999999,
+      "mean_macro_f1": 0.6193333333333333
+    },
+    "Published ACL 2022 RoBERTa-Large": {
+      "per_suite": {
+        "ecthr_a": {
+          "micro_f1": 0.738,
+          "macro_f1": 0.676
+        },
+        "ecthr_b": {
+          "micro_f1": 0.798,
+          "macro_f1": 0.716
+        },
+        "eurlex": {
+          "micro_f1": 0.679,
+          "macro_f1": 0.503
+        }
+      },
+      "mean_micro_f1": 0.7383333333333333,
+      "mean_macro_f1": 0.6316666666666667
+    }
+  },
+  "elapsed_secs": 1153.88
+}

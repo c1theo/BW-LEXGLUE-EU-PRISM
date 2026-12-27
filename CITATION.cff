@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use BW-LEXGLUE-EU-PRISM, please cite this work."
+title: "BW-LEXGLUE-EU-PRISM: Hierarchical Multi-Window Legal Fusion, Cross-Article Co-Occurrence Label-Graph Stacking, and Distribution-Free Conformal Risk Control Across European Human Rights and EU Legislative Benchmarks"
+type: software
+authors:
+  - family-names: "Aslam"
+    given-names: "Deen"
+    affiliation: "BespokeWorks AI Ltd"
+  - family-names: "Coleman"
+    given-names: "Theo"
+    affiliation: "BespokeWorks AI Ltd"
+version: "1.0.0"
+date-released: "2026-12-27"
+url: "https://github.com/c1theo/BW-LEXGLUE-EU-PRISM"
+license: "MIT"
